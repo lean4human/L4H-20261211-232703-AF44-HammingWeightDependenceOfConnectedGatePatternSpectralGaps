@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Widening the polynomial coefficient absorbs the finitely many sizes omitted by a bound stated only for sufficiently large sizes.",
+      "clause": "family",
+      "conclusion": "Both alternatives use the supplied family under the same connectivity and length assumptions.",
+      "definitions": "The finite Lean label type is the full set of qubit labels, and the simple graph built from the gate relation symmetrizes each gate pair.",
+      "dependencies": "The ordered pattern and bidirectional connectivity come from Appendix F, subsection five, and the polynomial gate count comes from Conjecture F One.",
+      "hypotheses": "Every gate has distinct endpoints, the graph on all labels is connected, and one polynomial bound holds throughout the family.",
+      "nonvacuity": "For instance, taking consecutive path edges at every size at least two yields a connected family with a linear gate count.",
+      "quantifiers": "The polynomial witnesses and the ordered family are fixed before the comparison, and the hypotheses hold for every size at least two.",
+      "scope_and_credit": "Monbroussou and coauthors supply the admissible family in Conjecture F One, and the later footnote reuses it for the comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights zero and equal to the size are one-configuration sectors and fall outside both comparison branches.",
+      "clause": "configurations",
+      "conclusion": "The definition indexes rows, columns and vectors by all configurations in the selected Hamming-weight sector.",
+      "definitions": "The weight basis consists of all occupied-label sets of that cardinality, encoded as finite sets with the specified cardinality.",
+      "dependencies": "The computational basis in equation two corresponds bijectively to subsets of occupied labels.",
+      "hypotheses": "Each comparison uses positive weights strictly below the number of labels.",
+      "nonvacuity": "A legal configuration has an occupied and an unoccupied label. Exchanging those labels gives a second legal configuration.",
+      "quantifiers": "At each admissible size the basis is formed separately for each natural number weight used in the comparison.",
+      "scope_and_credit": "The fixed-weight configuration convention comes from Monbroussou and coauthors and is shared by the two comparisons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If both endpoints are occupied or both are empty, the swap fixes the configuration and both halves give a unit diagonal entry.",
+      "clause": "gate",
+      "conclusion": "The two half-weight terms give the stochastic matrix formed by squaring the real gate entries at the specified angle.",
+      "definitions": "The first half is the identity entry and the second half tests equality with the configuration obtained by swapping the column labels.",
+      "dependencies": "The beam-splitter blocks and equation F dot eight identify the stochastic entries and remove the fermionic signs on squaring.",
+      "hypotheses": "Transposing the two distinct gate endpoints preserves the number of occupied labels and permutes the sector.",
+      "nonvacuity": "Admissible patterns contain gates, and the identity term gives a diagonal entry of at least one half in every sector.",
+      "quantifiers": "For each gate at a fixed size and weight, the two matrix indices range independently over that weight sector.",
+      "scope_and_credit": "The authors define the stochastic gate construction for both reconfigurable and fermionic beam splitters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pattern consisting of one gate yields its matrix itself. A size at least two with a connected graph cannot have an empty list.",
+      "clause": "product",
+      "conclusion": "The matrix in Lean acts in the chronological order stated in the manuscript and the paper.",
+      "definitions": "Multiplication of the reversed list places the earliest gate at the right end for its action on a column vector.",
+      "dependencies": "Equation F dot fourteen gives this product, and the reversed order discussed next in the paper is its transpose.",
+      "hypotheses": "The ordered product retains list repetitions while graph connectivity uses the existence of each unordered pair.",
+      "nonvacuity": "The path family supplies valid finite ordered lists, and every gate factor is a square matrix on the same finite sector.",
+      "quantifiers": "For each size and sector a single pattern matrix uses every gate of the corresponding list in its given order.",
+      "scope_and_credit": "The authors specify the chronological convention in their stochastic matrix formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero coordinate sum block has positive dimension throughout the comparison domain. The argument works for nonnormal and nondiagonalizable products.",
+      "clause": "spectral-gap",
+      "conclusion": "The largest modulus of the remaining eigenvalues equals the second largest full modulus counted with algebraic multiplicity, giving the stated absolute gap.",
+      "definitions": "The doubly stochastic product preserves both constants and the zero coordinate sum subspace, so removing the constant block removes one copy of the unit eigenvalue.",
+      "dependencies": "The paper defines the gap in Appendix F, subsection two. Lemma F Six supplies double stochasticity and Corollary F One supplies primitivity.",
+      "hypotheses": "Every admissible sector has at least two configurations, and the paper gives double stochasticity and, for connected patterns, primitivity.",
+      "nonvacuity": "A positive-dimensional finite complex block has an eigenvalue. Its finitely many eigenvalue moduli form a nonempty bounded set with a maximum.",
+      "quantifiers": "At each legal size and weight the supremum ranges over moduli of all complex eigenvalues having a nonzero eigenvector with zero coordinate sum.",
+      "scope_and_credit": "The spectral gap belongs to the classical stochastic product derived by the authors from the quantized gates in each sector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest size has only weight one, so that instance is reflexive. Equal or complementary weights do not exhaust the comparisons at larger sizes.",
+      "clause": "equality",
+      "conclusion": "The equality of the two absolute spectral gaps expresses the footnote’s first alternative of strict independence from weight.",
+      "definitions": "Both gaps use the same size and ordered gate list, restricted independently to the two selected sectors.",
+      "dependencies": "This alternative uses the gap defined earlier in the manuscript and the phrasing of footnote three on page forty-four.",
+      "hypotheses": "The family conditions precede the disjunction and each weight is individually positive and below the size.",
+      "nonvacuity": "The hypotheses admit fixed sizes with more than one legal weight, so the branch includes cross-weight comparisons.",
+      "quantifiers": "For each family the first branch quantifies every admissible size and both weights at that size before asserting equality.",
+      "scope_and_credit": "The six authors of the paper propose this alternative jointly as an addition to the fixed-weight gap conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integer threshold can be increased to a natural threshold since all compared sizes are already at least two.",
+      "clause": "exponential-decay",
+      "conclusion": "The second branch gives exponentially vanishing gap differences for each fixed weight pair, with constants permitted to depend on that pair and family.",
+      "definitions": "The absolute difference is bounded above by a positive coefficient times the exponential of minus a positive rate times the real cast of the size.",
+      "dependencies": "Footnote three supplies exponential vanishing and Conjecture F One supplies the fixed-weight asymptotic context.",
+      "hypotheses": "Both sectors exist with nontrivial weight at every compared size, and the family continues to satisfy the same connectivity and length hypotheses.",
+      "nonvacuity": "There are arbitrarily large eligible sizes for any fixed finite positive pair of weights. Consequently a threshold cannot make this asymptotic condition vacuous.",
+      "quantifiers": "For each family and each fixed pair of positive weights, choose positive real bounds and a size threshold before quantifying all eligible later sizes.",
+      "scope_and_credit": "Monbroussou and coauthors state the alternative. The frozen wording makes explicit a fixed-pair interpretation of their informal asymptotic rate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "87560a49f484ecfc80ea98304fedbac5427f2b9126f36552da48dfde212b367f",
+  "repository": "lean4human/L4H-20261211-232703-AF44-HammingWeightDependenceOfConnectedGatePatternSpectralGaps",
+  "reviewer_operation": "site-review-2PAthCHHln7HxRvU2xPR9Tm0UcZCipss_uoe_7mCn9s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors propose both alternatives in footnote three on page forty-four. The earlier conjecture and Appendix F supply the common family and definitions. The seven anchored clauses cover the family hypotheses, configurations, gates, product, absolute gap and the two comparisons. Each comparison uses the original nontrivial sectors and the fixed-pair asymptotic reading keeps the decay constants independent of the qubit count.",
+  "source_digest": "2b717fe109770a4148b8135edb31661fa5f0b8e3765bc13bdab206b6104c8b59",
+  "target_id": "proposition"
+}

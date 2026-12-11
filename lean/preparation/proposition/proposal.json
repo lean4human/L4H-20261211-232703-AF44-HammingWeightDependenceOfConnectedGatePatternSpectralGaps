@@ -1,0 +1,116 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\geq 2$, let $V_n=\\{1,\\ldots,n\\}$ and let the $n$-qubit pattern be a time-ordered list of $J_n$ reconfigurable or fermionic beam-splitter gates. Each gate joins distinct labels in $V_n$. The undirected graph on $V_n$ formed by all these gate pairs is connected. There are fixed nonnegative integers $c,a$ with $J_n\\leq c n^a$ for every $n\\geq 2$.",
+      "id": "family",
+      "lean_fragment": "  ∀ (c a : ℕ) (family : (n : ℕ) → List (Fin n × Fin n)),\n    (∀ n, 2 ≤ n →\n      (∀ edge ∈ family n, edge.1 ≠ edge.2) ∧\n        (SimpleGraph.fromRel (fun i j => (i, j) ∈ family n)).Connected ∧\n        (family n).length ≤ c * n ^ a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\leq k<n$, the weight-$k$ configurations are $X_{n,k}=\\{A\\subseteq V_n: |A|=k\\}$.",
+      "id": "configurations",
+      "lean_fragment": "  let Config (n k : ℕ) := {s : Finset (Fin n) // s.card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the $j$th gate swaps labels $u_j,v_j$, let $S_{j,n,k}$ be the permutation matrix on $X_{n,k}$ induced by that transposition. The one-gate stochastic matrix is $P_{j,n,k}=(I+S_{j,n,k})/2$, the entrywise square of the corresponding gate matrix at angle $\\pi/4$.",
+      "id": "gate",
+      "lean_fragment": "  let gateMatrix (n k : ℕ) (edge : Fin n × Fin n) :\n      Matrix (Config n k) (Config n k) ℂ :=\n    fun s t =>\n      (if s = t then 1 / 2 else 0) +\n        (if s.val = t.val.map (Equiv.swap edge.1 edge.2).toEmbedding then 1 / 2 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The full pattern gives $T_{n,k}=P_{J_n,n,k}\\cdots P_{1,n,k}$, with the first listed gate acting first.",
+      "id": "product",
+      "lean_fragment": "  let patternMatrix (n k : ℕ) (gates : List (Fin n × Fin n)) :\n      Matrix (Config n k) (Config n k) ℂ :=\n    (gates.map (gateMatrix n k)).reverse.prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the absolute spectral gap $\\Delta_{n,k}=1-|\\lambda_2(T_{n,k})|$, where the complex eigenvalues are counted with algebraic multiplicity and ordered by decreasing modulus.",
+      "id": "spectral-gap",
+      "lean_fragment": "  let gap (n k : ℕ) (gates : List (Fin n × Fin n)) : ℝ :=\n    1 - sSup {r : ℝ | ∃ (μ : ℂ) (v : Config n k → ℂ),\n      v ≠ 0 ∧ Finset.sum Finset.univ v = 0 ∧\n        Matrix.mulVec (patternMatrix n k gates) v = μ • v ∧ r = ‖μ‖}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every family of connected gate patterns of polynomial length, does at least one of the following assertions hold?\n\n1. For every $n\\geq 2$ and all weights $1\\leq k,\\ell<n$, the two gaps agree exactly, so $\\Delta_{n,k}=\\Delta_{n,\\ell}$.",
+      "id": "equality",
+      "lean_fragment": "    ((∀ n k l : ℕ, 2 ≤ n → 1 ≤ k → k < n → 1 ≤ l → l < n →\n      gap n k (family n) = gap n l (family n)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every fixed pair of positive integers $k,\\ell$, there exist constants $C>0$ and $b>0$ and an integer $N$ such that for all $n\\geq N$ with $n\\geq 2$ and $n>\\max\\{k,\\ell\\}$,\n   $$\\left|\\Delta_{n,k}-\\Delta_{n,\\ell}\\right|\\leq C e^{-bn}.$$\n   The constants and threshold may depend on the family and on the pair of weights.",
+      "id": "exponential-decay",
+      "lean_fragment": "    (∀ k l : ℕ, 1 ≤ k → 1 ≤ l →\n      ∃ C decay : ℝ, 0 < C ∧ 0 < decay ∧ ∃ N : ℕ,\n        ∀ n : ℕ, N ≤ n → 2 ≤ n → k < n → l < n →\n          |gap n k (family n) - gap n l (family n)| ≤ C * Real.exp (-(decay * (n : ℝ)))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-96d06aea6be3604615d5fa73380c3fbcbee0c78a",
+  "reading": {
+    "en": {
+      "contribution": "The question compares the absolute spectral gaps of the same connected ordered gate family in different nontrivial Hamming weight sectors. The asymptotic comparison fixes the weight pair before letting the number of qubits grow.",
+      "credit": "Léo Monbroussou, Eliott Z. Mamon, Jonas Landman, Alex B. Grilo, Romain Kukla and Elham Kashefi jointly propose the comparison in the third footnote of the ninth subsection in Appendix F of their 2025 Quantum article.",
+      "motivation": "The paper reports nearly coincident spectral gap curves for weights one and two in its test patterns. The footnote asks whether this agreement persists exactly or whether any difference becomes exponentially small as the number of qubits grows.",
+      "statement": "For every family of connected gate patterns of polynomial length, does at least one of the following assertions hold?\n\n1. For every $n\\geq 2$ and all weights $1\\leq k,\\ell<n$, the two gaps agree exactly, so $\\Delta_{n,k}=\\Delta_{n,\\ell}$.\n2. For every fixed pair of positive integers $k,\\ell$, there exist constants $C>0$ and $b>0$ and an integer $N$ such that for all $n\\geq N$ with $n\\geq 2$ and $n>\\max\\{k,\\ell\\}$,\n   $$\\left|\\Delta_{n,k}-\\Delta_{n,\\ell}\\right|\\leq C e^{-bn}.$$\n   The constants and threshold may depend on the family and on the pair of weights.",
+      "title": "Does the spectral gap of a connected gate pattern depend on Hamming weight?"
+    },
+    "zh": {
+      "contribution": "本题比较同一连通有序门模式族在不同非平凡汉明重量扇区中的绝对谱隙。渐近比较先固定一对正整数重量，再考察随量子比特数增长的谱隙差。",
+      "credit": "Léo Monbroussou、Eliott Z. Mamon、Jonas Landman、Alex B. Grilo、Romain Kukla 和 Elham Kashefi 在二零二五年发表于 Quantum 的论文中共同提出这一比较，位置是附录 F 第九小节的脚注三。",
+      "motivation": "论文报告，在其测试的门模式中，重量一和重量二的谱隙曲线几乎重合。作者由此提出，这种一致是否精确成立，或者两者的差是否随量子比特数增长而指数衰减。",
+      "statement": "对每个由连通门模式组成、且门数受多项式约束的模式族，下列两种情形是否至少有一种成立？\n\n1. 对每个 $n\\geq 2$ 和任意两个重量 $1\\leq k,\\ell<n$，两谱隙完全相等，即 $\\Delta_{n,k}=\\Delta_{n,\\ell}$。\n2. 对每一对固定的正整数重量 $k,\\ell$，存在常数 $C>0$、$b>0$ 和整数阈值 $N$，使得对所有满足 $n\\geq N$、$n\\geq 2$ 及 $n>\\max\\{k,\\ell\\}$ 的 $n$，\n   $$\\left|\\Delta_{n,k}-\\Delta_{n,\\ell}\\right|\\leq C e^{-bn}.$$\n   这些常数和阈值可以依赖于模式族和所选的两个重量。",
+      "title": "连通门模式的谱隙是否依赖汉明重量"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-232703-AF44-HammingWeightDependenceOfConnectedGatePatternSpectralGaps",
+  "review_scope": {
+    "boundary_cases": "Size two permits only weight one. The trivial weight sectors have a singleton basis and are excluded. Raising the threshold absorbs any negative integer threshold in the wording.",
+    "correspondence": {
+      "conclusion": "For each such family, either all nontrivial sectors give equal gaps at each size or each fixed positive pair has an eventually exponential bound on the gap difference.",
+      "correspondence": "Finite label reindexing preserves the configuration matrices. Splitting off the constant subspace identifies the displayed second eigenvalue modulus with the maximum modulus on the zero coordinate sum subspace.",
+      "definitions": "The target uses fixed-cardinality occupied-label sets, half-identity half-transposition gates, the chronological stochastic product, and the absolute spectral gap of that product.",
+      "hypotheses": "The ordered gate family consists of connected patterns with distinct gate endpoints, using one polynomial upper bound on lengths at every size at least two.",
+      "reviewer": "site-review-2PAthCHHln7HxRvU2xPR9Tm0UcZCipss_uoe_7mCn9s",
+      "scope": "The footnote uses the pattern families of Conjecture F One. Its asymptotic comparison is read per fixed weight pair with constants allowed to depend on that pair and family.",
+      "source_statement": "Footnote three in Appendix F, subsection nine, asks whether the spectral gap is strictly independent of Hamming weight or the differences vanish exponentially with the qubit count."
+    },
+    "dependencies": "The paper provides the basis, gate factors, chronological product, connectivity and spectral gap definitions. The frozen proposition imports Mathlib and defines its objects locally.",
+    "domains": "Sizes, weights, polynomial parameters and asymptotic thresholds are natural numbers in Lean. Gate matrices act on complex coordinate vectors, and gaps and decay constants are real.",
+    "nonvacuity": "Path patterns give admissible families. The allowed sectors have at least two configurations, and every positive weight pair occurs at all sufficiently large sizes.",
+    "preparer": "site-publication-96d06aea6be3604615d5fa73380c3fbcbee0c78a",
+    "reviewer": "site-review-2PAthCHHln7HxRvU2xPR9Tm0UcZCipss_uoe_7mCn9s",
+    "source_sha256": "2b717fe109770a4148b8135edb31661fa5f0b8e3765bc13bdab206b6104c8b59",
+    "target_digest": "4098cb10b991ec822f59d831a21bf56464fed9c4574b8ca3b04d5be13494a5f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Léo Monbroussou",
+      "Eliott Z. Mamon",
+      "Jonas Landman",
+      "Alex B. Grilo",
+      "Romain Kukla",
+      "Elham Kashefi"
+    ],
+    "locator": "Appendix F, subsection nine, page 44, footnote three.",
+    "path": "README.md",
+    "prior_credit": "Monbroussou and coauthors proposed the comparison after observing that their numerical spectral gap curves for weights one and two nearly coincided.",
+    "revision": "96d06aea6be3604615d5fa73380c3fbcbee0c78a",
+    "sha256": "2b717fe109770a4148b8135edb31661fa5f0b8e3765bc13bdab206b6104c8b59"
+  },
+  "source_digest": "2b717fe109770a4148b8135edb31661fa5f0b8e3765bc13bdab206b6104c8b59",
+  "sources": {
+    "README.md": {
+      "sha256": "2b717fe109770a4148b8135edb31661fa5f0b8e3765bc13bdab206b6104c8b59"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Config (n k : ℕ) := {s : Finset (Fin n) // s.card = k}\n  let gateMatrix (n k : ℕ) (edge : Fin n × Fin n) :\n      Matrix (Config n k) (Config n k) ℂ :=\n    fun s t =>\n      (if s = t then 1 / 2 else 0) +\n        (if s.val = t.val.map (Equiv.swap edge.1 edge.2).toEmbedding then 1 / 2 else 0)\n  let patternMatrix (n k : ℕ) (gates : List (Fin n × Fin n)) :\n      Matrix (Config n k) (Config n k) ℂ :=\n    (gates.map (gateMatrix n k)).reverse.prod\n  let gap (n k : ℕ) (gates : List (Fin n × Fin n)) : ℝ :=\n    1 - sSup {r : ℝ | ∃ (μ : ℂ) (v : Config n k → ℂ),\n      v ≠ 0 ∧ Finset.sum Finset.univ v = 0 ∧\n        Matrix.mulVec (patternMatrix n k gates) v = μ • v ∧ r = ‖μ‖}\n  ∀ (c a : ℕ) (family : (n : ℕ) → List (Fin n × Fin n)),\n    (∀ n, 2 ≤ n →\n      (∀ edge ∈ family n, edge.1 ≠ edge.2) ∧\n        (SimpleGraph.fromRel (fun i j => (i, j) ∈ family n)).Connected ∧\n        (family n).length ≤ c * n ^ a) →\n    ((∀ n k l : ℕ, 2 ≤ n → 1 ≤ k → k < n → 1 ≤ l → l < n →\n      gap n k (family n) = gap n l (family n)) ∨\n    (∀ k l : ℕ, 1 ≤ k → 1 ≤ l →\n      ∃ C decay : ℝ, 0 < C ∧ 0 < decay ∧ ∃ N : ℕ,\n        ∀ n : ℕ, N ≤ n → 2 ≤ n → k < n → l < n →\n          |gap n k (family n) - gap n l (family n)| ≤ C * Real.exp (-(decay * (n : ℝ)))))\n",
+    "state": "preparing",
+    "target_digest": "4098cb10b991ec822f59d831a21bf56464fed9c4574b8ca3b04d5be13494a5f9"
+  },
+  "target_id": "proposition"
+}
