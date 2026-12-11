@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-232703-AF44-HammingWeightDependenceOfConnectedGatePatternSpectralGaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every family of connected gate patterns of polynomial length, does at least one of the following assertions hold?\n\n1. For every $n\\geq 2$ and all weights $1\\leq k,\\ell<n$, the two gaps agree exactly, so $\\Delta_{n,k}=\\Delta_{n,\\ell}$.\n2. For every fixed pair of positive integers $k,\\ell$, there exist constants $C>0$ and $b>0$ and an integer $N$ such that for all $n\\geq N$ with $n\\geq 2$ and $n>\\max\\{k,\\ell\\}$,\n   $$\\left|\\Delta_{n,k}-\\Delta_{n,\\ell}\\right|\\leq C e^{-bn}.$$\n   The constants and threshold may depend on the family and on the pair of weights.",
+          "title": "Does the spectral gap of a connected gate pattern depend on Hamming weight?",
+          "value": "The question asks how closely the leading nonconstant eigenvalue moduli agree across fixed-weight configuration spaces for the same ordered gate family."
+        },
+        "zh": {
+          "statement": "对每个由连通门模式组成、且门数受多项式约束的模式族，下列两种情形是否至少有一种成立？\n\n1. 对每个 $n\\geq 2$ 和任意两个重量 $1\\leq k,\\ell<n$，两谱隙完全相等，即 $\\Delta_{n,k}=\\Delta_{n,\\ell}$。\n2. 对每一对固定的正整数重量 $k,\\ell$，存在常数 $C>0$、$b>0$ 和整数阈值 $N$，使得对所有满足 $n\\geq N$、$n\\geq 2$ 及 $n>\\max\\{k,\\ell\\}$ 的 $n$，\n   $$\\left|\\Delta_{n,k}-\\Delta_{n,\\ell}\\right|\\leq C e^{-bn}.$$\n   这些常数和阈值可以依赖于模式族和所选的两个重量。",
+          "title": "连通门模式的谱隙是否依赖汉明重量",
+          "value": "本题比较同一有序门模式族在不同固定重量构型空间上的谱隙，衡量常数方向之外最大的特征值模在这些空间里有多接近。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Léo Monbroussou",
+          "Eliott Z. Mamon",
+          "Jonas Landman",
+          "Alex B. Grilo",
+          "Romain Kukla",
+          "Elham Kashefi"
+        ],
+        "locator": "Appendix F, subsection nine, page 44, footnote three.",
+        "path": "README.md",
+        "prior_credit": "Monbroussou and coauthors proposed the comparison after observing that their numerical spectral gap curves for weights one and two nearly coincided.",
+        "revision": "96d06aea6be3604615d5fa73380c3fbcbee0c78a",
+        "sha256": "2b717fe109770a4148b8135edb31661fa5f0b8e3765bc13bdab206b6104c8b59"
+      },
+      "state": "preparing",
+      "target_digest": "4098cb10b991ec822f59d831a21bf56464fed9c4574b8ca3b04d5be13494a5f9"
+    }
+  }
 }
