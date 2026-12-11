@@ -24,6 +24,30 @@
           "value": "本题比较同一有序门模式族在不同固定重量构型空间上的谱隙，衡量常数方向之外最大的特征值模在这些空间里有多接近。"
         }
       },
+      "review": {
+        "boundary_cases": "Size two permits only weight one. The trivial weight sectors have a singleton basis and are excluded. Raising the threshold absorbs any negative integer threshold in the wording.",
+        "correspondence": {
+          "conclusion": "For each such family, either all nontrivial sectors give equal gaps at each size or each fixed positive pair has an eventually exponential bound on the gap difference.",
+          "correspondence": "Finite label reindexing preserves the configuration matrices. Splitting off the constant subspace identifies the displayed second eigenvalue modulus with the maximum modulus on the zero coordinate sum subspace.",
+          "definitions": "The target uses fixed-cardinality occupied-label sets, half-identity half-transposition gates, the chronological stochastic product, and the absolute spectral gap of that product.",
+          "hypotheses": "The ordered gate family consists of connected patterns with distinct gate endpoints, using one polynomial upper bound on lengths at every size at least two.",
+          "reviewer": "site-review-2PAthCHHln7HxRvU2xPR9Tm0UcZCipss_uoe_7mCn9s",
+          "scope": "The footnote uses the pattern families of Conjecture F One. Its asymptotic comparison is read per fixed weight pair with constants allowed to depend on that pair and family.",
+          "source_statement": "Footnote three in Appendix F, subsection nine, asks whether the spectral gap is strictly independent of Hamming weight or the differences vanish exponentially with the qubit count."
+        },
+        "dependencies": "The paper provides the basis, gate factors, chronological product, connectivity and spectral gap definitions. The frozen proposition imports Mathlib and defines its objects locally.",
+        "domains": "Sizes, weights, polynomial parameters and asymptotic thresholds are natural numbers in Lean. Gate matrices act on complex coordinate vectors, and gaps and decay constants are real.",
+        "evidence": {
+          "audit_sha256": "a6751549eb9e1807b327df472947a76ee6b465b5d0c52229a1ade82610d16675",
+          "owner_pull_request": 1,
+          "proposal_sha256": "87560a49f484ecfc80ea98304fedbac5427f2b9126f36552da48dfde212b367f"
+        },
+        "nonvacuity": "Path patterns give admissible families. The allowed sectors have at least two configurations, and every positive weight pair occurs at all sufficiently large sizes.",
+        "preparer": "site-publication-96d06aea6be3604615d5fa73380c3fbcbee0c78a",
+        "reviewer": "site-review-2PAthCHHln7HxRvU2xPR9Tm0UcZCipss_uoe_7mCn9s",
+        "source_sha256": "2b717fe109770a4148b8135edb31661fa5f0b8e3765bc13bdab206b6104c8b59",
+        "target_digest": "4098cb10b991ec822f59d831a21bf56464fed9c4574b8ca3b04d5be13494a5f9"
+      },
       "source": {
         "authors": [
           "Léo Monbroussou",
@@ -39,7 +63,7 @@
         "revision": "96d06aea6be3604615d5fa73380c3fbcbee0c78a",
         "sha256": "2b717fe109770a4148b8135edb31661fa5f0b8e3765bc13bdab206b6104c8b59"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4098cb10b991ec822f59d831a21bf56464fed9c4574b8ca3b04d5be13494a5f9"
     }
   }
